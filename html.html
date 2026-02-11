@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon.in : join amazon prime</title>
+    
+    <!-- Google Fonts: Inter for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. CSS Variables & Reset
+           ========================================= */
+        :root {
+            --nav-bg: #131921;
+            --nav-hover: #232f3e;
+            --primary-yellow: #febd69;
+            --primary-orange: #f3a847;
+            --button-hover: #f0c14b;
+            --text-main: #0F1111;
+            --text-secondary: #565959;
+            --link-color: #007185;
+            --link-hover: #c7511f;
+            --bg-gray: #E3E6E6;
+            --white: #ffffff;
+            --border-light: #e7e7e7;
+            --shadow-card: 0 4px 8px rgba(0,0,0,0.05);
+            --shadow-hover: 0 8px 16px rgba(0,0,0,0.1);
+            --ai-gradient: linear-gradient(135deg, #00C6FF 0%, #0072FF 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            font-size: 14px;
+            color: var(--text-main);
+            background-color: var(--white);
+            line-height: 1.4;
+            position: relative; /* For modal positioning */
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--link-color);
+        }
+
+        a:hover {
+            color: var(--link-hover);
+            text-decoration: underline;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* =========================================
+           2. Sticky Header
+           ========================================= */
+        header {
+            background-color: var(--nav-bg);
+            color: var(--white);
+            height: 60px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            padding: 5px 10px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .logo:hover {
+            border: 1px solid var(--white);
+            border-radius: 2px;
+        }
+
+        .logo span {
+            position: relative;
+        }
+        .logo .smile {
+            position: absolute;
+            bottom: -5px;
+            left: 2px;
+            width: 30px;
+            height: 15px;
+            border-bottom: 3px solid var(--primary-orange);
+            border-radius: 50%;
+        }
+
+        .search-container {
+            flex-grow: 1;
+            display: flex;
+            height: 40px;
+            border-radius: 4px;
+            overflow: hidden;
+            background: var(--white);
+        }
+
+        .search-container:focus-within {
+            box-shadow: 0 0 0 3px #f3a847;
+        }
+
+        .search-select {
+            background: #f3f3f3;
+            border: none;
+            border-right: 1px solid #cdcdcd;
+            color: #555;
+            padding: 0 10px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .search-input {
+            flex-grow: 1;
+            border: none;
+            padding: 0 10px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-btn {
+            background-color: var(--primary-yellow);
+            border: none;
+            width: 45px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-btn:hover {
+            background-color: var(--primary-orange);
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: var(--white);
+            padding: 5px 10px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .nav-item:hover {
+            border: 1px solid var(--white);
+            border-radius: 2px;
+        }
+
+        .nav-item span:first-child {
+            font-size: 12px;
+            line-height: 14px;
+        }
+
+        .nav-item span:last-child {
+            font-weight: 700;
+            font-size: 14px;
+            line-height: 15px;
+        }
+
+        .cart-icon {
+            display: flex;
+            align-items: flex-end;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-item.desktop-only {
+                display: none;
+            }
+            .search-select {
+                display: none;
+            }
+        }
+
+        /* =========================================
+           3. Main Layout
+           ========================================= */
+        .container {
+            display: flex;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        aside {
+            width: 250px;
+            flex-shrink: 0;
+            padding-right: 20px;
+            border-right: 1px solid transparent;
+        }
+
+        .filter-section {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .filter-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .filter-list li {
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            color: var(--text-main);
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .filter-list li:hover {
+            color: var(--link-hover);
+        }
+
+        .filter-list input[type="checkbox"] {
+            margin-right: 8px;
+            accent-color: var(--primary-orange);
+        }
+
+        .star-rating {
+            color: #ffa41c;
+            font-size: 16px;
+        }
+        
+        .filter-list .up {
+            margin-left: 5px;
+            color: var(--text-main);
+        }
+
+        @media (max-width: 850px) {
+            aside {
+                display: none;
+            }
+            .container {
+                padding: 10px;
+            }
+        }
+
+        /* =========================================
+           4. Product Grid & Card Styles
+           ========================================= */
+        main {
+            flex-grow: 1;
+        }
+
+        .results-header {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .results-header h2 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: #d5d9d9;
+        }
+
+        .card-image-container {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            background-color: #ffffff; /* White background for better blending */
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Changed to cover for beautiful filling */
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover .card-image {
+             transform: scale(1.05);
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.3;
+            margin-bottom: 5px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            color: var(--text-main);
+            min-height: 42px;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .stars {
+            color: #ffa41c;
+            font-size: 14px;
+            margin-right: 5px;
+        }
+
+        .rating-count {
+            color: var(--link-color);
+            font-size: 12px;
+        }
+
+        .product-price {
+            margin-top: auto;
+            padding-top: 5px;
+        }
+
+        .price-symbol {
+            font-size: 14px;
+            vertical-align: top;
+            position: relative;
+            top: 2px;
+        }
+
+        .price-whole {
+            font-size: 24px;
+            font-weight: 500;
+        }
+
+        .price-fraction {
+            font-size: 14px;
+            vertical-align: top;
+            position: relative;
+            top: 2px;
+        }
+
+        .prime-badge {
+            display: inline-block;
+            color: #00a8e1;
+            font-weight: 700;
+            font-style: italic;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        .prime-badge span { color: #ff9900; }
+
+        .delivery-text {
+            font-size: 12px;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .delivery-text strong {
+            font-weight: 700;
+        }
+
+        .add-to-cart-btn {
+            background-color: #ffd814;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 13px;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            margin-top: 10px;
+            transition: background-color 0.2s;
+            box-shadow: 0 2px 5px rgba(213, 217, 217, 0.5);
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #f7ca00;
+        }
+
+        footer {
+            background-color: #232f3e;
+            color: var(--white);
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        /* =========================================
+           5. Gemini AI Features
+           ========================================= */
+        
+        /* Sparkle Animation */
+        @keyframes sparkle {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* AI Summary Button */
+        .ai-summary-btn {
+            background: linear-gradient(90deg, #f0f8ff, #e6f7ff);
+            border: 1px solid #b3d9ff;
+            color: #0056b3;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            width: fit-content;
+            transition: all 0.2s;
+        }
+
+        .ai-summary-btn:hover {
+            background: #d6eaff;
+            border-color: #80bdff;
+        }
+
+        /* Chat Widget */
+        .ai-chat-fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #232f3e;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2000;
+            transition: transform 0.2s;
+            border: 2px solid var(--primary-yellow);
+        }
+
+        .ai-chat-fab:hover {
+            transform: scale(1.1);
+        }
+
+        .ai-chat-fab svg {
+            color: var(--white);
+        }
+
+        .ai-chat-window {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 320px;
+            height: 450px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            z-index: 2000;
+            border: 1px solid #ddd;
+            overflow: hidden;
+        }
+
+        .ai-chat-header {
+            background: #232f3e;
+            color: white;
+            padding: 15px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ai-chat-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #f9f9f9;
+        }
+
+        .ai-message {
+            margin-bottom: 10px;
+            max-width: 85%;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .ai-message.bot {
+            background: #e7f3ff;
+            color: #0f1111;
+            border-bottom-left-radius: 2px;
+            align-self: flex-start;
+        }
+
+        .ai-message.user {
+            background: #232f3e;
+            color: white;
+            border-bottom-right-radius: 2px;
+            margin-left: auto;
+        }
+
+        .ai-chat-input-area {
+            padding: 10px;
+            border-top: 1px solid #ddd;
+            display: flex;
+            gap: 5px;
+            background: white;
+        }
+
+        .ai-chat-input {
+            flex-grow: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .ai-chat-send {
+            background: var(--primary-yellow);
+            border: none;
+            padding: 0 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            font-size: 20px;
+            color: #555;
+        }
+
+        .ai-summary-text ul {
+            list-style: disc;
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .ai-loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #555;
+        }
+        .ai-loading span {
+            margin-left: 10px;
+        }
+        
+        /* Markdown styling for chat */
+        .ai-chat-messages strong { font-weight: 700; }
+        .ai-chat-messages ul { list-style: disc; margin-left: 15px; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="logo">
+            amazon<span><div class="smile"></div></span>
+        </div>
+
+        <div class="nav-item desktop-only">
+            <span>Deliver to</span>
+            <span>India</span>
+        </div>
+
+        <div class="search-container">
+            <select class="search-select">
+                <option>All</option>
+                <option>Electronics</option>
+                <option>Books</option>
+            </select>
+            <input type="text" class="search-input" value="join amazon prime" placeholder="Search Amazon.in">
+            <button class="search-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#131921" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </button>
+        </div>
+
+        <div class="nav-right">
+            <div class="nav-item desktop-only">
+                <span>Hello, sign in</span>
+                <span>Account & Lists</span>
+            </div>
+            <div class="nav-item desktop-only">
+                <span>Returns</span>
+                <span>& Orders</span>
+            </div>
+            <div class="nav-item cart-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                <span>Cart</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <div class="container">
+        
+        <!-- Sidebar Filters -->
+        <aside>
+            <div class="filter-section">
+                <div class="filter-title">Delivery Day</div>
+                <ul class="filter-list">
+                    <li><input type="checkbox"> Get It by Tomorrow</li>
+                    <li><input type="checkbox"> Get It in 2 Days</li>
+                </ul>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Category</div>
+                <ul class="filter-list">
+                    <li>Electronics</li>
+                    <li>Computers & Accessories</li>
+                    <li>Home & Kitchen</li>
+                    <li>Video Games</li>
+                </ul>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Customer Review</div>
+                <ul class="filter-list">
+                    <li><span class="star-rating">★★★★☆</span> <span class="up">& Up</span></li>
+                    <li><span class="star-rating">★★★☆☆</span> <span class="up">& Up</span></li>
+                </ul>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">Price</div>
+                <ul class="filter-list">
+                    <li>Under ₹1,000</li>
+                    <li>₹1,000 - ₹5,000</li>
+                    <li>₹5,000 - ₹10,000</li>
+                    <li>₹10,000 - ₹20,000</li>
+                    <li>Over ₹20,000</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Product Results -->
+        <main>
+            <div class="results-header">
+                <h2>Results for "join amazon prime"</h2>
+                <span style="font-size: 13px; color: #565959;">Check each product page for other buying options.</span>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be hydrated with JS for events, but structure remains -->
+                
+                <article class="product-card">
+                    <div class="card-image-container">
+                        <img src="https://images.unsplash.com/photo-1577979749830-f1d742b96791?w=400&auto=format&fit=crop&q=60" alt="Product 1" class="card-image">
+                    </div>
+                    <a href="#" class="product-title">Fire TV Stick 4K | Streaming media player with Alexa Voice Remote</a>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">125,402</span>
+                    </div>
+                    <!-- New AI Button -->
+                    <button class="ai-summary-btn" onclick="summarizeProduct(this, 'Fire TV Stick 4K', '4.8')">
+                        ✨ Summarize Reviews
+                    </button>
+                    <div class="product-price">
+                        <span class="price-symbol">₹</span>
+                        <span class="price-whole">5,999</span>
+                        <span class="price-fraction">00</span>
+                    </div>
+                    <div class="prime-badge">✓ <span>prime</span></div>
+                    <div class="delivery-text">Get it by <strong>Tomorrow, Feb 12</strong></div>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </article>
+
+                <article class="product-card">
+                    <div class="card-image-container">
+                        <img src="https://images.unsplash.com/photo-1543512214-318c77a07298?w=400&auto=format&fit=crop&q=60" alt="Product 2" class="card-image">
+                    </div>
+                    <a href="#" class="product-title">Echo Dot (4th Gen), Smart speaker with Alexa | Black</a>
+                    <div class="product-rating">
+                        <span class="stars">★★★★☆</span>
+                        <span class="rating-count">85,201</span>
+                    </div>
+                    <button class="ai-summary-btn" onclick="summarizeProduct(this, 'Echo Dot (4th Gen)', '4.5')">
+                        ✨ Summarize Reviews
+                    </button>
+                    <div class="product-price">
+                        <span class="price-symbol">₹</span>
+                        <span class="price-whole">3,499</span>
+                        <span class="price-fraction">00</span>
+                    </div>
+                    <div class="prime-badge">✓ <span>prime</span></div>
+                    <div class="delivery-text">Get it by <strong>Tomorrow, Feb 12</strong></div>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </article>
+
+                <article class="product-card">
+                    <div class="card-image-container">
+                        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&auto=format&fit=crop&q=60" alt="Product 3" class="card-image">
+                    </div>
+                    <a href="#" class="product-title">Kindle Paperwhite (10th gen) - 6" High Resolution Display with Built-in Light</a>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">45,100</span>
+                    </div>
+                    <button class="ai-summary-btn" onclick="summarizeProduct(this, 'Kindle Paperwhite', '4.7')">
+                        ✨ Summarize Reviews
+                    </button>
+                    <div class="product-price">
+                        <span class="price-symbol">₹</span>
+                        <span class="price-whole">12,999</span>
+                        <span class="price-fraction">00</span>
+                    </div>
+                    <div class="prime-badge">✓ <span>prime</span></div>
+                    <div class="delivery-text">FREE Delivery by Amazon</div>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </article>
+
+                <article class="product-card">
+                    <div class="card-image-container">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&auto=format&fit=crop&q=60" alt="Product 4" class="card-image">
+                    </div>
+                    <a href="#" class="product-title">Noise ColorFit Pro 2 Full Touch Control Smart Watch</a>
+                    <div class="product-rating">
+                        <span class="stars">★★★☆☆</span>
+                        <span class="rating-count">12,500</span>
+                    </div>
+                    <button class="ai-summary-btn" onclick="summarizeProduct(this, 'Noise ColorFit Pro 2', '3.5')">
+                        ✨ Summarize Reviews
+                    </button>
+                    <div class="product-price">
+                        <span class="price-symbol">₹</span>
+                        <span class="price-whole">2,499</span>
+                        <span class="price-fraction">00</span>
+                    </div>
+                    <div class="prime-badge">✓ <span>prime</span></div>
+                    <div class="delivery-text">Get it by <strong>Thursday, Feb 13</strong></div>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </article>
+
+                <article class="product-card">
+                    <div class="card-image-container">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&auto=format&fit=crop&q=60" alt="Product 5" class="card-image">
+                    </div>
+                    <a href="#" class="product-title">Sony WH-1000XM4 Industry Leading Wireless Noise Cancelling Headphones</a>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">5,320</span>
+                    </div>
+                    <button class="ai-summary-btn" onclick="summarizeProduct(this, 'Sony WH-1000XM4', '4.9')">
+                        ✨ Summarize Reviews
+                    </button>
+                    <div class="product-price">
+                        <span class="price-symbol">₹</span>
+                        <span class="price-whole">24,990</span>
+                        <span class="price-fraction">00</span>
+                    </div>
+                    <div class="prime-badge">✓ <span>prime</span></div>
+                    <div class="delivery-text">Get it by <strong>Tomorrow, Feb 12</strong></div>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </article>
+
+                 <article class="product-card">
+                    <div class="card-image-container">
+                        <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=400&auto=format&fit=crop&q=60" alt="Product 6" class="card-image">
+                    </div>
+                    <a href="#" class="product-title">ASUS TUF Gaming F15, 15.6" FHD 144Hz, Intel Core i5-10300H 10th Gen</a>
+                    <div class="product-rating">
+                        <span class="stars">★★★★☆</span>
+                        <span class="rating-count">1,890</span>
+                    </div>
+                    <button class="ai-summary-btn" onclick="summarizeProduct(this, 'ASUS TUF Gaming F15', '4.2')">
+                        ✨ Summarize Reviews
+                    </button>
+                    <div class="product-price">
+                        <span class="price-symbol">₹</span>
+                        <span class="price-whole">63,990</span>
+                        <span class="price-fraction">00</span>
+                    </div>
+                    <div class="prime-badge">✓ <span>prime</span></div>
+                    <div class="delivery-text">Get it by <strong>Sunday, Feb 16</strong></div>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </article>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Chat Widget -->
+    <div class="ai-chat-fab" onclick="toggleChat()">
+        <!-- Chat Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+    </div>
+
+    <div class="ai-chat-window" id="chatWindow">
+        <div class="ai-chat-header">
+            <span>Amazon Assistant ✨</span>
+            <span style="cursor: pointer; font-weight: normal; font-size: 20px;" onclick="toggleChat()">×</span>
+        </div>
+        <div class="ai-chat-messages" id="chatMessages">
+            <div class="ai-message bot">
+                Hi! I'm your AI shopping assistant. Ask me about products on this page or for gift ideas!
+            </div>
+        </div>
+        <div class="ai-chat-input-area">
+            <input type="text" class="ai-chat-input" id="chatInput" placeholder="Ask a question..." onkeypress="handleEnter(event)">
+            <button class="ai-chat-send" onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+
+    <!-- Summary Modal -->
+    <div class="modal-overlay" id="summaryModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="modal-close" onclick="closeModalDirect()">×</span>
+            <h3 id="modalTitle" style="margin-bottom: 15px;">Product Summary</h3>
+            <div id="modalBody" class="ai-summary-text">
+                <!-- Content goes here -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 1996-2024, Amazon.com, Inc. or its affiliates</p>
+    </footer>
+
+    <!-- Gemini API Integration -->
+    <script>
+        const apiKey = ""; // API Key handled by environment
+
+        async function callGemini(prompt) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }]
+            };
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.status}`);
+                }
+
+                const data = await response.json();
+                return data.candidates[0].content.parts[0].text;
+            } catch (error) {
+                console.error("Gemini Error:", error);
+                // Fallback implementation for demo if API fails
+                if (error.message.includes('429')) return "Traffic is high! Please try again in a moment.";
+                return "Sorry, I couldn't reach the AI service right now. Please check your connection.";
+            }
+        }
+
+        // --- Feature 1: AI Product Summaries ---
+
+        async function summarizeProduct(btn, title, rating) {
+            const modal = document.getElementById('summaryModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+
+            // Show Loading State
+            modal.style.display = 'flex';
+            modalTitle.innerText = `Summarizing: ${title}`;
+            modalBody.innerHTML = `
+                <div class="ai-loading">
+                    <svg class="spinner" width="24" height="24" viewBox="0 0 50 50" style="animation: spin 1s linear infinite;">
+                        <circle cx="25" cy="25" r="20" fill="none" stroke="#f3a847" stroke-width="5"></circle>
+                    </svg>
+                    <span>Analyzing reviews with AI...</span>
+                </div>
+                <style>@keyframes spin { 100% { transform: rotate(360deg); } }</style>
+            `;
+
+            const prompt = `
+                You are summarizing customer reviews for an Amazon product.
+                Product: "${title}"
+                Rating: ${rating} out of 5 stars.
+                
+                Please generate a realistic summary of what customers are likely saying.
+                Structure the response in HTML with:
+                1. A one-sentence verdict.
+                2. A "Pros" bulleted list (<b>Pros:</b>).
+                3. A "Cons" bulleted list (<b>Cons:</b>).
+                Keep it concise and helpful for a shopper. Do not include markdown code blocks.
+            `;
+
+            const summary = await callGemini(prompt);
+            modalBody.innerHTML = summary;
+        }
+
+        function closeModal(e) {
+            if (e.target.id === 'summaryModal') {
+                document.getElementById('summaryModal').style.display = 'none';
+            }
+        }
+        
+        function closeModalDirect() {
+             document.getElementById('summaryModal').style.display = 'none';
+        }
+
+        // --- Feature 2: AI Chatbot ---
+
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+            if(chatWindow.style.display === 'flex') {
+                document.getElementById('chatInput').focus();
+            }
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const messagesDiv = document.getElementById('chatMessages');
+            const userText = input.value.trim();
+
+            if (!userText) return;
+
+            // Add User Message
+            messagesDiv.innerHTML += `<div class="ai-message user">${userText}</div>`;
+            input.value = '';
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            // Add Loading Placeholder
+            const loadingId = 'loading-' + Date.now();
+            messagesDiv.innerHTML += `<div class="ai-message bot" id="${loadingId}">Typing...</div>`;
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            // Context: The products currently on the page
+            const pageContext = `
+                The user is viewing a search results page for "join amazon prime".
+                The available products listed on the page are:
+                1. Fire TV Stick 4K (₹5,999, 4.8 stars)
+                2. Echo Dot 4th Gen (₹3,499, 4.5 stars)
+                3. Kindle Paperwhite (₹12,999, 4.7 stars)
+                4. Noise ColorFit Pro 2 Smart Watch (₹2,499, 3.5 stars)
+                5. Sony WH-1000XM4 Headphones (₹24,990, 4.9 stars)
+                6. ASUS TUF Gaming F15 Laptop (₹63,990, 4.2 stars)
+            `;
+
+            const prompt = `
+                System: You are a helpful Amazon shopping assistant. 
+                Context: ${pageContext}
+                User Query: "${userText}"
+                
+                Answer the user's question based on the products listed above. 
+                If they ask for a recommendation, suggest one of the products on the page.
+                Keep answers short (under 50 words) and friendly.
+            `;
+
+            const response = await callGemini(prompt);
+
+            // Replace Loading with AI Response
+            document.getElementById(loadingId).innerHTML = response;
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+    </script>
+</body>
+</html>
